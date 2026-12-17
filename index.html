@@ -93,7 +93,7 @@
         <ul>
           <li>필수: 로그인용 사번, 이름, 소속(대리점/부서), 연락처(휴대전화번호), 기기 식별자, 푸시 알림 토큰</li>
           <li>본사직원의 경우: 내선번호, 회사 이메일 주소(관리자가 등록 &mdash; 업무 안내 메일 발송용)</li>
-          <li>서비스 이용 과정에서 자동 생성&middot;수집: 콘텐츠 열람(읽음) 기록, 접속 기록(접속 일시&middot;횟수&middot;시간대&middot;최근 활동 시각), 기기&middot;앱 버전 정보, 앱 오류(크래시) 진단 정보, 관리 행위 기록, 홍보물 이미지 생성 기록(어떤 홍보물을 언제 만들었는지), 교육 퀴즈 응시 기록(제출한 답&middot;점수&middot;제출 순서), 개인정보 수집&middot;이용 동의 일시</li>
+          <li>서비스 이용 과정에서 자동 생성&middot;수집: 콘텐츠 열람(읽음) 기록, 접속 기록(접속 일시&middot;횟수&middot;시간대&middot;최근 활동 시각), 기기&middot;앱 버전 정보, 앱 오류(크래시) 진단 정보, 관리 행위 기록, 홍보물 이미지 생성 기록(어떤 홍보물을 언제 만들었는지), 교육 퀴즈 응시 기록(제출한 답&middot;점수&middot;제출 순서), 개인정보 수집&middot;이용 동의 일시, PC 웹 접속 승인 기록(대리점 직원이 PC에서 접속할 때 휴대폰 앱으로 승인한 일시&middot;브라우저와 운영체제 종류&middot;접속 IP 주소)</li>
           <li>본인 인증(가입, 휴대폰 변경, 비밀번호 찾기)을 위한 인증번호(SMS) 발송&middot;검증 정보</li>
           <li>불편&middot;오류 신고 시: 이용자가 작성한 신고 내용(신고 화면에서 함께 전송되는 앱 버전&middot;기기 정보와 최근 오류 기록은 위 자동 수집 항목과 같습니다)</li>
         </ul>
@@ -151,7 +151,8 @@
         <ul>
           <li>계정 정보: 회원 자격 유지 기간</li>
           <li>이용 기록(열람&middot;접속&middot;홍보물 사용&middot;퀴즈 응시&middot;불편 신고&middot;오류 진단): 수집일로부터 1년</li>
-          <li>관리자 행동 기록과 개인정보 조회&middot;내려받기 기록(일시&middot;접속 IP 주소 포함): 3년</li>
+          <li>관리자 행동 기록과 개인정보 조회&middot;내려받기 기록, PC 웹 접속 승인&middot;거부&middot;끊기 기록(일시&middot;접속 IP 주소 포함): 3년</li>
+          <li>PC 웹 접속 승인 요청(승인 대기 중의 확인 숫자 등): 1일</li>
           <li>퇴사로 이용이 중지된 대리점 직원: 중지 30일 뒤 이름(첫 글자 제외)&middot;휴대전화번호&middot;기기 정보 파기. 사번&middot;소속은 재입사 확인과 감사를 위해 보관</li>
           <li>앱에서 직접 계정을 삭제한 경우: 요청 30일 뒤 계정과 개인정보 삭제</li>
           <li>삭제한 게시물: 7일 동안 보관함에 두었다가 완전 삭제</li>
@@ -169,7 +170,7 @@
         <ul>
           <li>Google LLC(미국): Firebase 인증&middot;데이터베이스&middot;저장소&middot;푸시(Cloud Messaging) — 계정 정보, 콘텐츠, 푸시 토큰, 열람 기록의 저장&middot;처리. 서비스 이용 기간 동안 보유. 이와 함께 본인 인증(가입&middot;휴대폰 변경&middot;비밀번호 찾기 때 SMS 인증번호 발송&middot;검증), 앱 오류 진단(Crashlytics — 오류 정보, 기기&middot;앱 버전, 계정 식별자), 웹 관리 화면의 비정상 접근 차단(App Check)을 처리합니다.</li>
           <li>Expo(미국): 푸시 알림 발송 중계 — 푸시 토큰. 발송 처리 시점에 이전.</li>
-          <li>Cloudflare, Inc.(미국 및 글로벌 엣지): 앱 보조 서버(Workers) 운영 — 푸시 발송 요청, 교육 퀴즈 제출의 채점&middot;기록(제출한 답&middot;점수), 휴대폰(기기) 등록 확인(기기 식별자&middot;계정 식별자), 가입&middot;휴대폰 변경&middot;비밀번호 찾기 때의 본인 확인(사번&middot;휴대전화번호&middot;인증 결과), 과도한 요청 차단을 위한 접속 IP 주소(요청 횟수 기록은 24시간 뒤 자동 삭제). 첨부파일(이미지&middot;문서&middot;영상) 전송 및 캐싱 — 파일 데이터와 접속 정보. 요청 처리 시점에 이전.</li>
+          <li>Cloudflare, Inc.(미국 및 글로벌 엣지): 앱 보조 서버(Workers) 운영 — 푸시 발송 요청, 교육 퀴즈 제출의 채점&middot;기록(제출한 답&middot;점수), 휴대폰(기기) 등록 확인(기기 식별자&middot;계정 식별자), 가입&middot;휴대폰 변경&middot;비밀번호 찾기 때의 본인 확인(사번&middot;휴대전화번호&middot;인증 결과), 과도한 요청 차단을 위한 접속 IP 주소(요청 횟수 기록은 24시간 뒤 자동 삭제), PC 웹 접속 승인(브라우저&middot;운영체제 종류&middot;접속 IP 주소). 첨부파일(이미지&middot;문서&middot;영상) 전송 및 캐싱 — 파일 데이터와 접속 정보. 요청 처리 시점에 이전.</li>
         </ul>
         <p>업체별 보유 기간: Google — 서비스 이용 기간(위 5항의 기간에 따라 삭제). Expo — 푸시 토큰은 발송에 필요한 동안 보관하고, 알림 내용은 Apple&middot;Google로 넘긴 뒤 삭제. Cloudflare — 요청 내용은 처리 뒤 따로 저장하지 않으며, 요청 횟수 기록은 24시간, 보조 서버 처리 기록은 7일 뒤 삭제.</p>
         <p>업체별 개인정보 문의처: Google — <a href="https://policies.google.com/privacy">policies.google.com/privacy</a> &middot; Expo — <a href="https://expo.dev/privacy">expo.dev/privacy</a> &middot; Cloudflare — <a href="https://www.cloudflare.com/privacypolicy/">cloudflare.com/privacypolicy</a> (각 방침의 문의 안내).</p>
@@ -258,7 +259,7 @@
           본 방침은 관련 법령&middot;서비스 변경에 따라 개정될 수 있으며, 변경 시 앱 내 공지 또는 본
           페이지를 통해 고지합니다. (공고일: 2026-12-17 / 시행일: 2026-12-17, 이전 시행일: 2026-12-16)
         </p>
-        <p>2026-12-17 개정: 항목별 보유 기간(이용 기록 1년, 관리자 행동 기록과 개인정보 조회&middot;내려받기 기록 3년 등)과 그 기록의 접속 IP 주소, 본사직원 계정의 90일 미사용 중지, 업체별 보유 기간&middot;개인정보 문의처, 국외 이전을 원하지 않을 때의 방법과 그 결과를 반영했습니다.</p>
+        <p>2026-12-17 개정: 항목별 보유 기간(이용 기록 1년, 관리자 행동 기록과 개인정보 조회&middot;내려받기 기록 3년 등)과 그 기록의 접속 IP 주소, 본사직원 계정의 90일 미사용 중지, 업체별 보유 기간&middot;개인정보 문의처, 국외 이전을 원하지 않을 때의 방법과 그 결과를 반영했습니다. 같은 날 대리점 직원이 PC에서 웹으로 접속할 때 휴대폰 앱으로 승인하는 기록(일시&middot;브라우저와 운영체제 종류&middot;접속 IP 주소)과 그 보유 기간을 추가했습니다.</p>
         <p>2026-12-16 개정: 앱 안에서 직접 계정을 삭제하는 방법(설정 &gt; 계정 &gt; 계정 삭제 — 바로 이용 중지, 30일 뒤 계정과 개인정보 삭제)을 반영했습니다.</p>
         <p>2026-12-11 개정: 교육 퀴즈 응시 기록(제출한 답&middot;점수&middot;제출 순서)과 그 처리 목적, 마감 뒤 교육 담당자가 결과를 발표하면 상위 10명과 당첨자의 이름&middot;소속 공개, Cloudflare에 맡기는 퀴즈 채점&middot;기록, 미리 만든 계정의 초기 비밀번호를 명단 휴대전화번호 뒤 4자리로 정하는 방식을 반영했습니다.</p>
         <p>2026-12-09 개정: 휴대폰 변경&middot;비밀번호 찾기 때의 문자 인증, 계정 사전 생성과 그 정보의 출처, 동의 일시 기록, Cloudflare에 맡기는 업무의 범위를 실제 처리에 맞게 보완하고, 판매 실적 표시 중지와 본사직원 회사 이메일 주소(업무 안내 메일 발송용)를 반영했습니다.</p>
@@ -289,7 +290,7 @@
         <ul>
           <li>Required: employee number used for login, name, affiliation (dealership/department), contact number (mobile phone number), device identifier, push notification token</li>
           <li>For head-office staff: extension number and company email address (entered by an administrator, used to send work-related emails)</li>
-          <li>Generated or collected automatically during use of the service: content view (read) records; access records (date and time of access, access count, time of day, last activity time); device and app version information; app error (crash) diagnostic information; administrative action logs; promotional image creation records (which promotional material was created and when); training quiz records (answers chosen, score, and order of submission); the date and time of consent to the collection and use of personal information</li>
+          <li>Generated or collected automatically during use of the service: content view (read) records; access records (date and time of access, access count, time of day, last activity time); device and app version information; app error (crash) diagnostic information; administrative action logs; promotional image creation records (which promotional material was created and when); training quiz records (answers chosen, score, and order of submission); the date and time of consent to the collection and use of personal information; PC web access approval records (when dealership staff use the web on a PC and approve it with the phone App: date and time, browser and operating system type, and access IP address)</li>
           <li>Information related to sending and verifying the SMS verification code used for identity verification (at sign-up, when switching to a new phone, and when resetting a password)</li>
           <li>When reporting a problem or inconvenience: the content of the report written by the user (the app version, device information, and recent error records sent together from the report screen are the same items listed above under information collected automatically)</li>
         </ul>
@@ -355,7 +356,8 @@
         <ul>
           <li>Account information: for as long as the user remains a member</li>
           <li>Usage records (views, access, promotional material use, quiz submissions, issue reports, error diagnostics): one year from collection</li>
-          <li>Administrator action records and records of viewing or downloading personal information (including date, time, and access IP address): three years</li>
+          <li>Administrator action records, records of viewing or downloading personal information, and records of approving, refusing, or ending PC web access (including date, time, and access IP address): three years</li>
+          <li>PC web access approval requests (such as the confirmation number while awaiting approval): one day</li>
           <li>Dealership staff whose use was suspended on leaving the company: 30 days after suspension, the name (except the first character), mobile phone number, and device information are destroyed; the employee number and affiliation are kept to confirm re-employment and for audit</li>
           <li>Accounts deleted by the user in the App: the account and personal information are deleted 30 days after the request</li>
           <li>Deleted posts: kept in the trash for 7 days, then permanently deleted</li>
@@ -374,7 +376,7 @@
         <ul>
           <li>Google LLC (United States): Firebase Authentication, Database, Storage, and Cloud Messaging — storage and processing of account information, content, push tokens, and read records; retained for the period of service use. Google also processes identity verification (sending and verifying SMS codes at sign-up, when switching to a new phone, and when resetting a password), app error diagnostics (Crashlytics — error information, device and app version, account identifier), and blocking of abnormal access to the web administration console (App Check).</li>
           <li>Expo (United States): relay of push notification delivery — push tokens; transferred at the time of delivery.</li>
-          <li>Cloudflare, Inc. (United States and global edge locations): operation of the App&rsquo;s auxiliary server (Workers) — push requests, grading and recording of training quiz submissions (answers chosen and score), phone (device) registration checks (device identifier and account identifier), identity checks at sign-up, when switching to a new phone, and when resetting a password (employee number, mobile phone number, and verification result), and IP addresses used to block excessive requests (request counts are deleted automatically after 24 hours); and delivery and caching of attachments (images, documents, videos) — file data and access information; transferred at the time each request is processed.</li>
+          <li>Cloudflare, Inc. (United States and global edge locations): operation of the App&rsquo;s auxiliary server (Workers) — push requests, grading and recording of training quiz submissions (answers chosen and score), phone (device) registration checks (device identifier and account identifier), identity checks at sign-up, when switching to a new phone, and when resetting a password (employee number, mobile phone number, and verification result), IP addresses used to block excessive requests (request counts are deleted automatically after 24 hours), and PC web access approval (browser and operating system type and access IP address); and delivery and caching of attachments (images, documents, videos) — file data and access information; transferred at the time each request is processed.</li>
         </ul>
         <p>Retention by provider: Google — for the period of service use (deleted according to the periods in Section 5). Expo — push tokens are kept as long as needed for delivery, and notification content is deleted after it is handed to Apple or Google. Cloudflare — request content is not stored after processing; request counts are deleted after 24 hours and auxiliary server processing logs after 7 days.</p>
         <p>Privacy contacts: Google — <a href="https://policies.google.com/privacy">policies.google.com/privacy</a> &middot; Expo — <a href="https://expo.dev/privacy">expo.dev/privacy</a> &middot; Cloudflare — <a href="https://www.cloudflare.com/privacypolicy/">cloudflare.com/privacypolicy</a> (see the contact section of each policy).</p>
@@ -473,7 +475,7 @@
           This policy may be amended in line with changes to applicable law or to the service. Any
           change will be announced within the App or on this page. (Notice date: December 17, 2026 / Effective date: December 17, 2026; previous effective date: December 16, 2026)
         </p>
-        <p>December 17, 2026 revision: added retention periods by item (usage records one year; administrator action records and records of viewing or downloading personal information three years, among others) and the access IP addresses in those records, suspension of head-office staff accounts unused for 90 days, retention periods and privacy contacts for each provider, and what you can do if you do not want your information transferred overseas and its consequence.</p>
+        <p>December 17, 2026 revision: added retention periods by item (usage records one year; administrator action records and records of viewing or downloading personal information three years, among others) and the access IP addresses in those records, suspension of head-office staff accounts unused for 90 days, retention periods and privacy contacts for each provider, and what you can do if you do not want your information transferred overseas and its consequence. On the same day, added records of approving PC web access for dealership staff with the phone App (date and time, browser and operating system type, and access IP address) and their retention periods.</p>
         <p>December 16, 2026 revision: added how to delete your account yourself in the App (Settings &gt; Account &gt; Delete account — use stops immediately, and the account and personal information are deleted after 30 days).</p>
         <p>December 11, 2026 revision: added training quiz records (answers chosen, score, and order of submission) and their purposes, the display of the top 10 names and affiliations after a quiz closes, and the quiz grading and recording entrusted to Cloudflare.</p>
         <p>December 9, 2026 revision: updated to reflect SMS verification when switching phones and resetting passwords, advance account creation and the source of that information, recording of the consent date, the scope of work entrusted to Cloudflare, the suspension of sales performance display, and head-office staff company email addresses (used to send work-related emails).</p>
